@@ -15,7 +15,7 @@
 
 - 자기에게 맡겨진 파일만 만들고 고친다. 구조 하나는 `src/wix/<이름>.hpp` 하나와 `tests/test_<이름>.cpp` 하나다.
 - 공유 파일은 고치지 않는다: `CMakeLists.txt`, `src/wix/core.hpp`, `src/wix/dictionary.hpp`, `tests/test_support.hpp`, 어댑터, 모든 문서. 고쳐야 할 이유가 있으면 고치지 말고 보고한다.
-- 빌드 폴더는 자기 것만 쓴다: `build/<작업 이름>/`.
+- 빌드 폴더는 자기 것만 쓴다: `build/<작업 이름>/`. 로그 파일도 그 아래에 둔다. 공용 임시 폴더에 두면 이름이 겹쳐 덮인다.
 - 깃 명령으로 상태를 바꾸지 않는다 (커밋, 추가, 되돌리기, 브랜치). 커밋은 작업을 맡긴 쪽이 검증한 뒤에 한다.
 - 테스트는 새 파일만 추가하면 CMake가 자동으로 잡는다.
 
@@ -67,6 +67,8 @@ cmake -S . -B build/debug -DCMAKE_BUILD_TYPE=Debug
 cmake --build build/debug
 ctest --test-dir build/debug --output-on-failure
 ```
-측정용은 `-DCMAKE_BUILD_TYPE=Release`로 `build/release`에 만든다.
+측정용은 `-DCMAKE_BUILD_TYPE=Release`로 `build/release`에 만든다. 실험은 `sh bench/run.sh <실험>`으로 돌리고, 흐름만 확인할 때는 `sh bench/run.sh smoke`를 쓴다.
+
+새 구조를 추가할 때: `src/wix/<이름>.hpp`와 `tests/test_<이름>.cpp`를 만들고 `wix::test::run_standard_suite`를 통과시킨 뒤, `bench/structures.hpp`에 이름을 한 줄 등록한다.
 - 디렉터리 구조는 `architect.md`의 "디렉터리 구조" 절을 따른다.
 - 큰 데이터 파일(사전, 책 원문)은 저장소에 넣지 않고, 내려받는 방법을 `README.md`에 적는다.
