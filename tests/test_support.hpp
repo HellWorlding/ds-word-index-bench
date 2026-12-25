@@ -252,11 +252,19 @@ void test_random_ops(std::size_t n_ops, std::size_t universe, std::uint64_t seed
   }
   full_check();
 
+  // 아래 단계들도 check_every 간격으로만 불변식을 확인한다.
+  // 불변식 검사가 O(n)인 구조에서 큰 범위를 매번 확인하면 테스트가 분 단위로 길어진다.
+  // 매 연산 뒤 확인은 check_every가 1인 작은 범위 실행이 맡는다.
+  std::size_t step = 0;
+  const auto step_check = [&] {
+    if (check_every != 0 && step++ % check_every == 0) check_invariants_if_any(d);
+  };
+
   // 전부 지워서 빈 상태까지 간다.
   for (std::size_t i = 0; i < universe; ++i) {
     const bool expected = ref.erase(words[i]) == 1;
     WIX_CHECK(d.erase(words[i]) == expected);
-    check_invariants_if_any(d);
+    step_check();
   }
   WIX_CHECK(d.size() == 0);
   full_check();
@@ -269,7 +277,7 @@ void test_random_ops(std::size_t n_ops, std::size_t universe, std::uint64_t seed
   for (std::size_t i : order) {
     ref.emplace(words[i], static_cast<Id>(i));
     WIX_CHECK(d.insert(refs[i], static_cast<Id>(i)));
-    check_invariants_if_any(d);
+    step_check();
   }
   full_check();
 
@@ -277,13 +285,13 @@ void test_random_ops(std::size_t n_ops, std::size_t universe, std::uint64_t seed
   for (auto it = order.rbegin(); it != order.rend(); ++it) {
     ref.erase(words[*it]);
     WIX_CHECK(d.erase(words[*it]));
-    check_invariants_if_any(d);
+    step_check();
   }
   WIX_CHECK(d.size() == 0);
   for (auto it = order.rbegin(); it != order.rend(); ++it) {
     ref.emplace(words[*it], static_cast<Id>(*it));
     WIX_CHECK(d.insert(refs[*it], static_cast<Id>(*it)));
-    check_invariants_if_any(d);
+    step_check();
   }
   full_check();
 }
