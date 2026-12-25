@@ -122,7 +122,7 @@
 
 ## 8. 디렉터리 구조 (제안)
 ```
-miniproject/
+ds-word-index-bench/
 ├── AGENTS.md, CLAUDE.md, prd.md, architect.md, README.md, result.md
 ├── src/         직접 구현한 자료구조와 정렬, 공통 ADT, 어댑터
 ├── tests/       대조 테스트, 불변식 검사
