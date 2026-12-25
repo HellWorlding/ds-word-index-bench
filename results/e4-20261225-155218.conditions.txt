@@ -1,0 +1,12 @@
+실험: E4 구조 내부 값
+시각: 2026-12-25 15:52:30 +0900
+기계: Apple M1 Pro
+메모리: 17179869184 바이트
+운영체제: Darwin 27.2.0
+컴파일러: Apple clang version 21.0.0 (clang-2100.5.3.3)
+빌드: Release (-O2), C++20
+코드 상태: 2cf3e97c670b7f39976b680086072b59179aacad
+작업 폴더: 커밋되지 않은 변경이 있다
+?? results/
+반복: 버림 3회, 측정 21회
+데이터 기록: data/processed/MANIFEST.txt (SHA-256 48b5f1fc407c45cf0261fbc4e6a2df1071df6e2ad7461ca0b605f9f7c04d205f)

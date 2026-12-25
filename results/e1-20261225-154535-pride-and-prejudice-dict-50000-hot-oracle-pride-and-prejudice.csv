@@ -1,0 +1,8 @@
+book,dict,hot,dict_size,hot_file_size,hot_in_dict,total_tokens,distinct_tokens,miss_tokens,miss_ratio,distinct_miss,entropy_bits,k,k_used,covered_tokens,coverage
+book-pride-and-prejudice,dict-50000,hot-oracle-pride-and-prejudice,50000,4879,4344,126424,5027,2594,0.020518,683,8.645912,16,16,44030,0.348272
+book-pride-and-prejudice,dict-50000,hot-oracle-pride-and-prejudice,50000,4879,4344,126424,5027,2594,0.020518,683,8.645912,64,64,70285,0.555947
+book-pride-and-prejudice,dict-50000,hot-oracle-pride-and-prejudice,50000,4879,4344,126424,5027,2594,0.020518,683,8.645912,256,256,94182,0.744969
+book-pride-and-prejudice,dict-50000,hot-oracle-pride-and-prejudice,50000,4879,4344,126424,5027,2594,0.020518,683,8.645912,1024,1024,114073,0.902305
+book-pride-and-prejudice,dict-50000,hot-oracle-pride-and-prejudice,50000,4879,4344,126424,5027,2594,0.020518,683,8.645912,4096,4096,123582,0.977520
+book-pride-and-prejudice,dict-50000,hot-oracle-pride-and-prejudice,50000,4879,4344,126424,5027,2594,0.020518,683,8.645912,16384,4344,123830,0.979482
+book-pride-and-prejudice,dict-50000,hot-oracle-pride-and-prejudice,50000,4879,4344,126424,5027,2594,0.020518,683,8.645912,all,4344,123830,0.979482

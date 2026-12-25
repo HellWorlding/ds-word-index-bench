@@ -1,0 +1,8 @@
+book,dict,hot,dict_size,hot_file_size,hot_in_dict,total_tokens,distinct_tokens,miss_tokens,miss_ratio,distinct_miss,entropy_bits,k,k_used,covered_tokens,coverage
+book-pride-and-prejudice,dict-10000,hot-subtitles,10000,25435,6860,126424,5027,11252,0.089002,2623,8.645912,16,16,40097,0.317163
+book-pride-and-prejudice,dict-10000,hot-subtitles,10000,25435,6860,126424,5027,11252,0.089002,2623,8.645912,64,64,62047,0.490785
+book-pride-and-prejudice,dict-10000,hot-subtitles,10000,25435,6860,126424,5027,11252,0.089002,2623,8.645912,256,256,83283,0.658759
+book-pride-and-prejudice,dict-10000,hot-subtitles,10000,25435,6860,126424,5027,11252,0.089002,2623,8.645912,1024,1024,99415,0.786362
+book-pride-and-prejudice,dict-10000,hot-subtitles,10000,25435,6860,126424,5027,11252,0.089002,2623,8.645912,4096,4096,113005,0.893857
+book-pride-and-prejudice,dict-10000,hot-subtitles,10000,25435,6860,126424,5027,11252,0.089002,2623,8.645912,16384,6860,114642,0.906806
+book-pride-and-prejudice,dict-10000,hot-subtitles,10000,25435,6860,126424,5027,11252,0.089002,2623,8.645912,all,6860,114642,0.906806
